@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sensory Safari: Master Edition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Lexend', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #eef2ff 100%);
+            min-height: 100vh;
+        }
+        .card {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+        .drop-zone {
+            min-height: 100px;
+            border: 3px dashed #cbd5e1;
+            transition: all 0.3s ease;
+        }
+        .drop-zone.over {
+            border-color: #38bdf8;
+            background-color: #f0f9ff;
+        }
+        .draggable {
+            cursor: grab;
+            transition: all 0.2s;
+        }
+        .draggable:active { cursor: grabbing; }
+        .success-bg { background-color: #dcfce7 !important; border-color: #22c55e !important; color: #166534 !important; }
+        .error-bg { background-color: #fee2e2 !important; border-color: #ef4444 !important; color: #991b1b !important; }
+        
+        .btn-check {
+            background: #0ea5e9;
+            box-shadow: 0 4px 0 #0369a1;
+        }
+        .btn-check:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 #0369a1;
+        }
+        
+        select:disabled, button:disabled { opacity: 0.8; cursor: not-allowed; }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-4xl mx-auto">
+        <header class="text-center mb-10">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-sky-600 mb-2">Sensory Safari: Master Edition 🧠✨</h1>
+            <p class="text-lg text-slate-600 font-light">Comprehensive Biology Review (O-Level & A-Level)</p>
+        </header>
+
+        <!-- Progress Tracking -->
+        <div class="sticky top-4 z-40 bg-white/90 backdrop-blur-md p-4 rounded-2xl shadow-md mb-8 border border-sky-100">
+            <div class="flex justify-between text-xs font-black text-slate-400 mb-2 uppercase tracking-widest">
+                <span>Task Completion</span>
+                <span id="progressText">0%</span>
+            </div>
+            <div class="w-full bg-slate-200 h-3 rounded-full overflow-hidden">
+                <div id="progressBar" class="bg-gradient-to-r from-sky-400 to-indigo-500 h-full transition-all duration-700" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <div id="quiz-container">
+            <!-- SECTION 1: THE EYE -->
+            <section class="card p-6">
+                <div class="flex items-center mb-6">
+                    <span class="bg-coral-100 p-3 rounded-2xl mr-4 text-3xl">👁️</span>
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-800">1. Ocular Anatomy & Optics</h2>
+                        <p class="text-sm text-slate-500 italic">Structure, Light, and Accommodation</p>
+                    </div>
+                </div>
+                
+                <div class="space-y-8">
+                    <!-- Q1 -->
+                    <div class="question-block">
+                        <p class="font-bold text-slate-700 mb-3">1.1 Which structure prevents internal light reflection by containing dark pigments?</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <button onclick="checkMC(this, false)" class="mc-btn p-4 border-2 border-slate-100 rounded-xl hover:bg-slate-50 text-left">Sclera</button>
+                            <button onclick="checkMC(this, true)" class="mc-btn p-4 border-2 border-slate-100 rounded-xl hover:bg-slate-50 text-left">Choroid</button>
+                        </div>
+                    </div>
+                    <!-- Q2 -->
+                    <div class="question-block">
+                        <p class="font-bold text-slate-700 mb-3">1.2 For <span class="text-sky-600">distant vision</span>, what is the state of the ciliary muscles and the lens?</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <button onclick="checkMC(this, true)" class="mc-btn p-4 border-2 border-slate-100 rounded-xl hover:bg-slate-50 text-left">Muscles relax, lens becomes flatter</button>
+                            <button onclick="checkMC(this, false)" class="mc-btn p-4 border-2 border-slate-100 rounded-xl hover:bg-slate-50 text-left">Muscles contract, lens becomes rounder</button>
+                        </div>
+                    </div>
+                    <!-- Q3 -->
+                    <div class="question-block">
+                        <p class="font-bold text-slate-700 mb-3">1.3 Which cells are responsible for vision in low-light conditions?</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <button onclick="checkMC(this, true)" class="mc-btn p-4 border-2 border-slate-100 rounded-xl hover:bg-slate-50 text-left">Rod cells</button>
+                            <button onclick="checkMC(this, false)" class="mc-btn p-4 border-2 border-slate-100 rounded-xl hover:bg-slate-50 text-left">Cone cells</button>
+                        </div>
+                    </div>
+                    <!-- Q4 -->
+                    <div class="question-block">
+                        <p class="font-bold text-slate-700 mb-3">1.4 [Intermediate] The "Blind Spot" is the region where:</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <button onclick="checkMC(this, false)" class="mc-btn p-4 border-2 border-slate-100 rounded-xl hover:bg-slate-50 text-left">Only rods are present</button>
+                            <button onclick="checkMC(this, true)" class="mc-btn p-4 border-2 border-slate-100 rounded-xl hover:bg-slate-50 text-left">The optic nerve exits the eyeball</button>
+                        </div>
+                    </div>
+                    <!-- Q5 -->
+                    <div class="question-block">
+                        <p class="font-bold text-slate-700 mb-3">1.5 In <span class="text-rose-600">Nearsightedness (Myopia)</span>, the focal point is:</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <button onclick="checkMC(this, true)" class="mc-btn p-4 border-2 border-slate-100 rounded-xl hover:bg-slate-50 text-left">In front of the retina</button>
+                            <button onclick="checkMC(this, false)" class="mc-btn p-4 border-2 border-slate-100 rounded-xl hover:bg-slate-50 text-left">Behind the retina</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 2: THE EAR (DRAG & DROP) -->
+            <section class="card p-6">
+                <div class="flex items-center mb-6">
+                    <span class="bg-amber-100 p-3 rounded-2xl mr-4 text-3xl">👂</span>
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-800">2. Hearing & Balance Sorting</h2>
+                        <p class="text-sm text-slate-500 italic">Anatomical Classification</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                    <div class="drop-zone rounded-2xl p-4 bg-slate-50" data-group="outer" ondrop="drop(event)" ondragover="allowDrop(event)">
+                        <span class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Outer Ear</span>
+                    </div>
+                    <div class="drop-zone rounded-2xl p-4 bg-slate-50" data-group="middle" ondrop="drop(event)" ondragover="allowDrop(event)">
+                        <span class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Middle Ear</span>
+                    </div>
+                    <div class="drop-zone rounded-2xl p-4 bg-slate-50" data-group="inner" ondrop="drop(event)" ondragover="allowDrop(event)">
+                        <span class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Inner Ear</span>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-2 p-4 bg-amber-50 rounded-2xl border-2 border-dashed border-amber-200" id="drag-items">
+                    <div draggable="true" ondragstart="drag(event)" id="e1" data-answer="outer" class="draggable bg-white p-2 rounded-lg shadow-sm border border-amber-200 text-sm font-bold">Pinna</div>
+                    <div draggable="true" ondragstart="drag(event)" id="e2" data-answer="middle" class="draggable bg-white p-2 rounded-lg shadow-sm border border-amber-200 text-sm font-bold">Malleus</div>
+                    <div draggable="true" ondragstart="drag(event)" id="e3" data-answer="inner" class="draggable bg-white p-2 rounded-lg shadow-sm border border-amber-200 text-sm font-bold">Cochlea</div>
+                    <div draggable="true" ondragstart="drag(event)" id="e4" data-answer="middle" class="draggable bg-white p-2 rounded-lg shadow-sm border border-amber-200 text-sm font-bold">Stapes</div>
+                    <div draggable="true" ondragstart="drag(event)" id="e5" data-answer="inner" class="draggable bg-white p-2 rounded-lg shadow-sm border border-amber-200 text-sm font-bold">Semicircular Canals</div>
+                    <div draggable="true" ondragstart="drag(event)" id="e6" data-answer="outer" class="draggable bg-white p-2 rounded-lg shadow-sm border border-amber-200 text-sm font-bold">Auditory Canal</div>
+                </div>
+            </section>
+
+            <!-- SECTION 3: PHYSIOLOGY GAP FILL -->
+            <section class="card p-6">
+                <div class="flex items-center mb-6">
+                    <span class="bg-indigo-100 p-3 rounded-2xl mr-4 text-3xl">⚡</span>
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-800">3. Mechanics of Sensation</h2>
+                        <p class="text-sm text-slate-500 italic">Completing the Biological Process</p>
+                    </div>
+                </div>
+                <div class="bg-slate-50 p-6 rounded-3xl leading-loose text-slate-700">
+                    The function of the auditory 
+                    <select onchange="checkSelect(this, 'ossicles')" class="bg-white border-2 border-slate-200 rounded-lg px-2 py-1 mx-1 outline-none">
+                        <option value="">...</option>
+                        <option value="receptors">receptors</option>
+                        <option value="ossicles">ossicles</option>
+                    </select> is to amplify vibrations. These vibrations reach the 
+                    <select onchange="checkSelect(this, 'oval')" class="bg-white border-2 border-slate-200 rounded-lg px-2 py-1 mx-1 outline-none">
+                        <option value="">...</option>
+                        <option value="oval">oval window</option>
+                        <option value="round">round window</option>
+                    </select> and move the fluid inside the cochlea. High-frequency sounds are detected at the 
+                    <select onchange="checkSelect(this, 'base')" class="bg-white border-2 border-slate-200 rounded-lg px-2 py-1 mx-1 outline-none">
+                        <option value="">...</option>
+                        <option value="base">base</option>
+                        <option value="apex">apex</option>
+                    </select>. Regarding sight, light causes the pigment 
+                    <select onchange="checkSelect(this, 'rhodopsin')" class="bg-white border-2 border-slate-200 rounded-lg px-2 py-1 mx-1 outline-none">
+                        <option value="">...</option>
+                        <option value="melanin">melanin</option>
+                        <option value="rhodopsin">rhodopsin</option>
+                    </select> to break down into retinal and 
+                    <select onchange="checkSelect(this, 'opsin')" class="bg-white border-2 border-slate-200 rounded-lg px-2 py-1 mx-1 outline-none">
+                        <option value="">...</option>
+                        <option value="opsin">opsin</option>
+                        <option value="protein">keratin</option>
+                    </select>, triggering an electrical impulse.
+                </div>
+            </section>
+
+            <!-- SECTION 4: TRUE/FALSE (SKIN & SMELL) -->
+            <section class="card p-6">
+                <div class="flex items-center mb-6">
+                    <span class="bg-emerald-100 p-3 rounded-2xl mr-4 text-3xl">🧬</span>
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-800">4. Chemical & Somatic Senses</h2>
+                        <p class="text-sm text-slate-500 italic">True or False Challenge</p>
+                    </div>
+                </div>
+                <div class="space-y-3">
+                    <div class="tf-row flex flex-col md:flex-row justify-between items-center p-4 bg-slate-50 rounded-2xl gap-4">
+                        <p class="text-sm font-semibold">4.1 Olfactory receptors are located at the roof of the nasal cavity.</p>
+                        <div class="flex gap-2">
+                            <button onclick="checkTF(this, true)" class="w-20 py-2 border-2 border-emerald-200 rounded-xl font-bold hover:bg-emerald-50">True</button>
+                            <button onclick="checkTF(this, false)" class="w-20 py-2 border-2 border-emerald-200 rounded-xl font-bold hover:bg-emerald-50">False</button>
+                        </div>
+                    </div>
+                    <div class="tf-row flex flex-col md:flex-row justify-between items-center p-4 bg-slate-50 rounded-2xl gap-4">
+                        <p class="text-sm font-semibold">4.2 Heat receptors are generally more numerous than cold receptors in the skin.</p>
+                        <div class="flex gap-2">
+                            <button onclick="checkTF(this, false)" class="w-20 py-2 border-2 border-emerald-200 rounded-xl font-bold hover:bg-emerald-50">True</button>
+                            <button onclick="checkTF(this, true)" class="w-20 py-2 border-2 border-emerald-200 rounded-xl font-bold hover:bg-emerald-50">False</button>
+                        </div>
+                    </div>
+                    <div class="tf-row flex flex-col md:flex-row justify-between items-center p-4 bg-slate-50 rounded-2xl gap-4">
+                        <p class="text-sm font-semibold">4.3 Pain receptors (nociceptors) are only found in the skin.</p>
+                        <div class="flex gap-2">
+                            <button onclick="checkTF(this, false)" class="w-20 py-2 border-2 border-emerald-200 rounded-xl font-bold hover:bg-emerald-50">True</button>
+                            <button onclick="checkTF(this, true)" class="w-20 py-2 border-2 border-emerald-200 rounded-xl font-bold hover:bg-emerald-50">False</button>
+                        </div>
+                    </div>
+                    <div class="tf-row flex flex-col md:flex-row justify-between items-center p-4 bg-slate-50 rounded-2xl gap-4">
+                        <p class="text-sm font-semibold">4.4 Taste molecules must be dissolved in saliva to be detected.</p>
+                        <div class="flex gap-2">
+                            <button onclick="checkTF(this, true)" class="w-20 py-2 border-2 border-emerald-200 rounded-xl font-bold hover:bg-emerald-50">True</button>
+                            <button onclick="checkTF(this, false)" class="w-20 py-2 border-2 border-emerald-200 rounded-xl font-bold hover:bg-emerald-50">False</button>
+                        </div>
+                    </div>
+                    <div class="tf-row flex flex-col md:flex-row justify-between items-center p-4 bg-slate-50 rounded-2xl gap-4">
+                        <p class="text-sm font-semibold">4.5 Semicircular canals detect dynamic equilibrium (rotational movement).</p>
+                        <div class="flex gap-2">
+                            <button onclick="checkTF(this, true)" class="w-20 py-2 border-2 border-emerald-200 rounded-xl font-bold hover:bg-emerald-50">True</button>
+                            <button onclick="checkTF(this, false)" class="w-20 py-2 border-2 border-emerald-200 rounded-xl font-bold hover:bg-emerald-50">False</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 5: MATCHING RECEPTORS -->
+            <section class="card p-6">
+                <div class="flex items-center mb-6">
+                    <span class="bg-violet-100 p-3 rounded-2xl mr-4 text-3xl">🖐️</span>
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-800">5. Receptor Specialization</h2>
+                        <p class="text-sm text-slate-500 italic">Matching Stimulus to Function</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="space-y-3">
+                        <div class="p-3 bg-violet-50 rounded-xl border-l-4 border-violet-400 font-bold text-xs">Proprioceptor</div>
+                        <div class="p-3 bg-violet-50 rounded-xl border-l-4 border-violet-400 font-bold text-xs">Chemoreceptor</div>
+                        <div class="p-3 bg-violet-50 rounded-xl border-l-4 border-violet-400 font-bold text-xs">Thermoreceptor</div>
+                        <div class="p-3 bg-violet-50 rounded-xl border-l-4 border-violet-400 font-bold text-xs">Mechanoreceptor</div>
+                        <div class="p-3 bg-violet-50 rounded-xl border-l-4 border-violet-400 font-bold text-xs">Nociceptor</div>
+                    </div>
+                    <div class="space-y-3">
+                        <select onchange="checkMatch(this, 'p')" class="w-full p-[11px] border-2 border-slate-100 rounded-xl text-xs outline-none focus:border-violet-400">
+                            <option value="">Select match...</option>
+                            <option value="p">Detects changes in muscle/tendon state (posture).</option>
+                            <option value="c">Detects dissolved chemicals (smell/taste).</option>
+                            <option value="t">Detects temperature changes.</option>
+                            <option value="m">Detects physical pressure or vibration.</option>
+                            <option value="n">Detects tissue damage (pain).</option>
+                        </select>
+                        <select onchange="checkMatch(this, 'c')" class="w-full p-[11px] border-2 border-slate-100 rounded-xl text-xs outline-none focus:border-violet-400">
+                            <option value="">Select match...</option>
+                            <option value="p">Detects changes in muscle/tendon state (posture).</option>
+                            <option value="c">Detects dissolved chemicals (smell/taste).</option>
+                            <option value="t">Detects temperature changes.</option>
+                            <option value="m">Detects physical pressure or vibration.</option>
+                            <option value="n">Detects tissue damage (pain).</option>
+                        </select>
+                        <select onchange="checkMatch(this, 't')" class="w-full p-[11px] border-2 border-slate-100 rounded-xl text-xs outline-none focus:border-violet-400">
+                            <option value="">Select match...</option>
+                            <option value="p">Detects changes in muscle/tendon state (posture).</option>
+                            <option value="c">Detects dissolved chemicals (smell/taste).</option>
+                            <option value="t">Detects temperature changes.</option>
+                            <option value="m">Detects physical pressure or vibration.</option>
+                            <option value="n">Detects tissue damage (pain).</option>
+                        </select>
+                        <select onchange="checkMatch(this, 'm')" class="w-full p-[11px] border-2 border-slate-100 rounded-xl text-xs outline-none focus:border-violet-400">
+                            <option value="">Select match...</option>
+                            <option value="p">Detects changes in muscle/tendon state (posture).</option>
+                            <option value="c">Detects dissolved chemicals (smell/taste).</option>
+                            <option value="t">Detects temperature changes.</option>
+                            <option value="m">Detects physical pressure or vibration.</option>
+                            <option value="n">Detects tissue damage (pain).</option>
+                        </select>
+                        <select onchange="checkMatch(this, 'n')" class="w-full p-[11px] border-2 border-slate-100 rounded-xl text-xs outline-none focus:border-violet-400">
+                            <option value="">Select match...</option>
+                            <option value="p">Detects changes in muscle/tendon state (posture).</option>
+                            <option value="c">Detects dissolved chemicals (smell/taste).</option>
+                            <option value="t">Detects temperature changes.</option>
+                            <option value="m">Detects physical pressure or vibration.</option>
+                            <option value="n">Detects tissue damage (pain).</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <footer class="text-center py-12">
+            <div id="resultsArea" class="hidden scale-up">
+                <div id="finalScore" class="mb-6 text-3xl font-black text-slate-800"></div>
+                <button onclick="resetQuiz()" class="bg-indigo-500 hover:bg-indigo-600 text-white font-bold py-4 px-10 rounded-2xl shadow-xl transition-all flex items-center gap-2 mx-auto">
+                    <span>🔄 Redo Safari</span>
+                </button>
+            </div>
+            <button id="submitBtn" onclick="calculateFinalScore()" class="btn-check text-white font-black py-5 px-16 rounded-3xl text-2xl transition-all">
+                Finish Safari! 🚩
+            </button>
+        </footer>
+    </div>
+
+    <!-- Toast Feedback -->
+    <div id="toast" class="fixed bottom-8 left-1/2 -translate-x-1/2 px-8 py-4 rounded-2xl text-white font-bold shadow-2xl opacity-0 transition-all pointer-events-none z-50"></div>
+
+    <script>
+        let score = 0;
+        const totalPossible = 26; // Total interactive elements
+
+        function updateProgress() {
+            score++;
+            const percent = Math.min((score / totalPossible) * 100, 100);
+            document.getElementById('progressBar').style.width = percent + '%';
+            document.getElementById('progressText').textContent = Math.round(percent) + '%';
+        }
+
+        function showToast(msg, success) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.className = `fixed bottom-8 left-1/2 -translate-x-1/2 px-8 py-4 rounded-2xl text-white font-bold shadow-2xl transition-all z-50 ${success ? 'bg-green-500' : 'bg-rose-500'}`;
+            t.style.opacity = '1';
+            setTimeout(() => t.style.opacity = '0', 1200);
+        }
+
+        function checkMC(btn, correct) {
+            const btns = btn.parentElement.querySelectorAll('button');
+            btns.forEach(b => b.disabled = true);
+            if (correct) { btn.classList.add('success-bg'); showToast("Brilliant!", true); updateProgress(); }
+            else { btn.classList.add('error-bg'); showToast("Try again next time!", false); }
+        }
+
+        function allowDrop(ev) { ev.preventDefault(); ev.currentTarget.classList.add('over'); }
+        function drag(ev) { ev.dataTransfer.setData("text", ev.target.id); }
+        function drop(ev) {
+            ev.preventDefault();
+            ev.currentTarget.classList.remove('over');
+            const id = ev.dataTransfer.getData("text");
+            const el = document.getElementById(id);
+            if (ev.currentTarget.dataset.group === el.dataset.answer) {
+                ev.currentTarget.appendChild(el);
+                el.classList.add('success-bg');
+                el.draggable = false;
+                showToast("Perfect fit!", true);
+                updateProgress();
+            } else { showToast("Wrong spot!", false); }
+        }
+
+        function checkSelect(sel, ans) {
+            if (sel.value === ans) { sel.classList.add('success-bg'); sel.disabled = true; showToast("Fact unlocked!", true); updateProgress(); }
+            else if (sel.value !== "") { sel.classList.add('error-bg'); setTimeout(() => sel.classList.remove('error-bg'), 1000); }
+        }
+
+        function checkTF(btn, correct) {
+            const btns = btn.parentElement.querySelectorAll('button');
+            btns.forEach(b => b.disabled = true);
+            if (correct) { btn.classList.add('bg-green-500', 'text-white'); showToast("Correct!", true); updateProgress(); }
+            else { btn.classList.add('bg-rose-500', 'text-white'); showToast("False!", false); }
+        }
+
+        function checkMatch(sel, ans) {
+            if (sel.value === ans) { sel.classList.add('success-bg'); sel.disabled = true; showToast("Match!", true); updateProgress(); }
+            else if (sel.value !== "") { sel.classList.add('error-bg'); }
+        }
+
+        function calculateFinalScore() {
+            document.getElementById('submitBtn').classList.add('hidden');
+            document.getElementById('resultsArea').classList.remove('hidden');
+            const scoreVal = score;
+            let msg = scoreVal > 20 ? "👑 Sensory Legend!" : scoreVal > 15 ? "🦁 Biology Expert!" : "🐢 Keep Exploring!";
+            document.getElementById('finalScore').innerHTML = `${scoreVal} / ${totalPossible}<br><span class="text-xl font-normal text-slate-500">${msg}</span>`;
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+
+        function resetQuiz() {
+            location.reload(); // Simple reload to reset everything
+        }
+    </script>
+</body>
+</html>
